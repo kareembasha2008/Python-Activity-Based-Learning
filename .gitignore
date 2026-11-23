@@ -1,0 +1,14 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Operating System temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment and IDE settings
+.vscode/
+.idea/
+*.swp
