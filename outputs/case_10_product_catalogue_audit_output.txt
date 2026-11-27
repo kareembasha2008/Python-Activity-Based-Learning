@@ -1,0 +1,50 @@
+=====================================================================================
+       DR. RVR & NRI INSTITUTE OF TECHNOLOGY - CSE DEPARTMENT
+      CASE STUDY 10: TUPLE-BASED PRODUCT CATALOGUE AUDIT SYSTEM
+=====================================================================================
+
+[INFO] Press Enter on prompt to load enterprise catalogue tuple database.
+
+Do you want to use default demonstration catalogue tuples? (y/n): 
+==========================================================================================
+                       VERIFIED PRODUCT CATALOGUE & INVENTORY AUDIT                       
+==========================================================================================
+PID       | Description                  | Category     | Price    | Stock  | Reorder | Total Value
+------------------------------------------------------------------------------------------
+PRD-101   | Ergonomic Office Chair       | FURNITURE    | 4500.00  | 15     | 20      | Rs. 67500.00 *REORDER*
+PRD-102   | Wireless Optical Mouse       | ELECTRONICS  | 650.00   | 80     | 25      | Rs. 52000.00
+PRD-103   | Mechanical Keyboard          | ELECTRONICS  | 2200.00  | 8      | 15      | Rs. 17600.00 *REORDER*
+PRD-104   | Hardcover Notebooks (Pack of 5) | STATIONERY   | 350.00   | 120    | 30      | Rs. 42000.00
+PRD-105   | Steel Storage Cabinet        | FURNITURE    | 8500.00  | 4      | 5       | Rs. 34000.00 *REORDER*
+PRD-106   | High-Speed HDMI Cable        | ELECTRONICS  | 450.00   | 50     | 15      | Rs. 22500.00
+------------------------------------------------------------------------------------------
+TOTAL CUMULATIVE INVENTORY VALUATION                              : Rs.    235600.00
+------------------------------------------------------------------------------------------
+
+CATEGORY-WISE ASSET VALUATION BREAKDOWN:
+  • FURNITURE       : Rs.  101500.00 ( 43.1%)
+  • ELECTRONICS     : Rs.   92100.00 ( 39.1%)
+  • STATIONERY      : Rs.   42000.00 ( 17.8%)
+
+==========================================================================================
+                      STOCK REPLENISHMENT ACTION REQUIRED (3 ITEMS)                       
+==========================================================================================
+  [ACTION] PRD-101 - Ergonomic Office Chair: Stock (15) <= Threshold (20) | Immediate Deficit: 5 units
+  [ACTION] PRD-103 - Mechanical Keyboard: Stock (8) <= Threshold (15) | Immediate Deficit: 7 units
+  [ACTION] PRD-105 - Steel Storage Cabinet: Stock (4) <= Threshold (5) | Immediate Deficit: 1 units
+
+==========================================================================================
+                 AUDIT REJECTIONS & MALFORMED TUPLES DETECTED (3 ENTRIES)                 
+==========================================================================================
+  [REJECTED TUPLE] ('INVALID-99', 'Damaged Desk Lamp', 'FURNITURE', 850.0, 10, 5)
+  Reason(s): Malformed Product ID (must start with 'PRD' & length >= 6)
+
+  [REJECTED TUPLE] ('PRD-108', 'Defective Monitor', 'ELECTRONICS', -1200.0, 5, 2)
+  Reason(s): Invalid Unit Price (must be > 0)
+
+  [REJECTED TUPLE] ('PRD-109', 'Mysterious Component', 'COSMETICS', 400.0, 10, 5)
+  Reason(s): Unrecognized Category 'COSMETICS' (Allowed: HARDWARE, ELECTRONICS, STATIONERY, FURNITURE)
+
+==========================================================================================
+                      END OF CASE STUDY 10 REPORT
+==========================================================================================

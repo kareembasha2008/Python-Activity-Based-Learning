@@ -1,0 +1,37 @@
+======================================================================
+       DR. RVR & NRI INSTITUTE OF TECHNOLOGY - CSE DEPARTMENT
+      CASE STUDY 01: PROGRESSIVE ELECTRICITY BILLING SYSTEM
+======================================================================
+
+[INFO] Enter monthly electricity consumption (Units in kWh).
+[INFO] Press Enter on prompt to load realistic demonstration data.
+
+Do you want to use default academic sample data? (y/n): 
+---------------------------------------------------------------------------
+Month      | Units   | Energy (Rs)  | Fixed (Rs) | Surcharge  | Net Bill (Rs)
+---------------------------------------------------------------------------
+January    | 95.0    | 237.50       | 75.00      | 0.00       | 306.25      
+February   | 140.0   | 400.00       | 75.00      | 0.00       | 465.50      
+March      | 230.0   | 781.00       | 75.00      | 0.00       | 856.00      
+April      | 310.0   | 1197.00      | 75.00      | 59.85      | 1331.85     
+May        | 420.0   | 1801.00      | 75.00      | 90.05      | 1966.05     
+June       | 560.0   | 2753.00      | 75.00      | 137.65     | 2965.65     
+---------------------------------------------------------------------------
+
+======================================================================
+                MULTI-MONTH CONSUMPTION & ANOMALY ANALYSIS
+======================================================================
+[February vs January]: Units Change: +45.0 kWh (+47.37%) -> !! HIGH INCREASE ANOMALY (>25%) !!
+[March vs February]: Units Change: +90.0 kWh (+64.29%) -> !! HIGH INCREASE ANOMALY (>25%) !!
+[April vs March]: Units Change: +80.0 kWh (+34.78%) -> !! HIGH INCREASE ANOMALY (>25%) !!
+[May vs April]: Units Change: +110.0 kWh (+35.48%) -> !! HIGH INCREASE ANOMALY (>25%) !!
+[June vs May]: Units Change: +140.0 kWh (+33.33%) -> !! HIGH INCREASE ANOMALY (>25%) !!
+
+---------------------------------------------
+Total Cumulative Bill  : Rs. 7891.30
+Average Monthly Units  : 292.50 kWh
+Average Monthly Bill   : Rs. 1315.22
+---------------------------------------------
+======================================================================
+                END OF CASE STUDY 01 REPORT
+======================================================================

@@ -1,0 +1,26 @@
+=====================================================================================
+       DR. RVR & NRI INSTITUTE OF TECHNOLOGY - CSE DEPARTMENT
+      CASE STUDY 05: WAREHOUSE INVENTORY RECONCILIATION SYSTEM
+=====================================================================================
+
+[INFO] Press Enter on prompt to load warehouse demonstration master ledger.
+
+Do you want to use default demonstration warehouse stock? (y/n): 
+==========================================================================================
+                  WAREHOUSE RECONCILIATION AUDIT & DISCREPANCY STATEMENT                  
+==========================================================================================
+SKU      | Description              | Open  | In   | Out  | Exp   | Phys  | Diff  | Replenishment
+------------------------------------------------------------------------------------------
+SKU-101  | Industrial Ball Bearings | 500   | 200  | 350  | 350   | 340   | -10   | ADEQUATE
+SKU-102  | Stainless Steel Screws   | 1200  | 500  | 800  | 900   | 900   | +0    | ADEQUATE
+SKU-103  | Hydraulic Seals          | 300   | 150  | 250  | 200   | 185   | -15   | REORDER (215 units)
+SKU-104  | Heavy Duty Drive Belts   | 150   | 80   | 110  | 120   | 130   | +10   | ADEQUATE
+SKU-105  | Lubricant Drums (20L)    | 80    | 40   | 70   | 50    | 45    | -5    | REORDER (75 units)
+SKU-106  | High-Torque Electric Motors | 40    | 20   | 35   | 25    | 25    | +0    | REORDER (35 units)
+------------------------------------------------------------------------------------------
+Total Net Stock Shrinkage / Missing Units     : 30 units
+Total Unlogged Surplus Units                  : 10 units
+Total Urgent Purchase Replenishment Demand    : 325 units
+==========================================================================================
+                      END OF CASE STUDY 05 REPORT
+==========================================================================================

@@ -1,0 +1,23 @@
+=====================================================================================
+       DR. RVR & NRI INSTITUTE OF TECHNOLOGY - CSE DEPARTMENT
+      CASE STUDY 06: STUDENT MULTI-EXAM PERFORMANCE TREND ANALYSIS
+=====================================================================================
+
+[INFO] Press Enter on prompt to load academic cohort assessment data.
+
+Do you want to use default demonstration student records? (y/n): 
+===============================================================================================
+                    STUDENT PERFORMANCE EVALUATION & PROGRESSION STATEMENT                     
+===============================================================================================
+Roll No   | Student Name     | E1 %   | E2 %   | E3 %   | Net Diff  | Trend              | Classification
+-----------------------------------------------------------------------------------------------
+24CSE01   | Aarav Sharma     | 78.8   | 83.0   | 88.5   |  +9.8%    | Steadily Improving | Consistently Outstanding
+24CSE02   | Bhavna Reddy     | 50.5   | 60.0   | 69.8   | +19.2%    | Steadily Improving | Progressive Improver
+24CSE03   | Chirag Verma     | 68.8   | 57.8   | 44.5   | -24.2%    | Declining          | Academic Remediation Required
+24CSE04   | Deepika Roy      | 68.8   | 69.0   | 70.5   |  +1.8%    | Stable / Consistent | Consistent Performer
+24CSE05   | Eshwar Teja      | 42.0   | 42.0   | 38.8   |  -3.2%    | Declining          | Academic Remediation Required
+          ↳ Weak Subject Alerts (<45%): Maths, Python, Physics
+-----------------------------------------------------------------------------------------------
+===============================================================================================
+                      END OF CASE STUDY 06 REPORT
+===============================================================================================

@@ -1,0 +1,22 @@
+===========================================================================
+       DR. RVR & NRI INSTITUTE OF TECHNOLOGY - CSE DEPARTMENT
+      CASE STUDY 03: ATTENDANCE RECOVERY & ELIGIBILITY ENGINE
+===========================================================================
+
+[INFO] Press Enter on prompt to load academic sample multi-subject records.
+
+Do you want to use default student semester records? (y/n): 
+================================================================================
+                   ATTENDANCE RECOVERY AUDIT & ACTION MATRIX                    
+================================================================================
+Subject                 | Held  | Att   | Current % | Target | Status      | Action
+--------------------------------------------------------------------------------
+Python Programming      | 50    | 32    | 64.00   % | 75.0 % | DEFICIT (Sh | CRITICAL: Needs 22 classes, but only 20 left!
+Data Structures         | 45    | 39    | 86.67   % | 75.0 % | ELIGIBLE (S | Safe to miss next 7 classes
+Discrete Mathematics    | 40    | 24    | 60.00   % | 75.0 % | DEFICIT (Sh | CRITICAL: Needs 24 classes, but only 20 left!
+Computer Organization   | 48    | 36    | 75.00   % | 75.0 % | ELIGIBLE (S | Safe to miss next 0 classes
+Digital Logic Design    | 52    | 22    | 42.31   % | 75.0 % | DEFICIT (Sh | CRITICAL: Needs 68 classes, but only 13 left!
+--------------------------------------------------------------------------------
+================================================================================
+                      END OF CASE STUDY 03 REPORT
+================================================================================
