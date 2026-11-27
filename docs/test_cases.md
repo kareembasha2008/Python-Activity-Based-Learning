@@ -9,7 +9,6 @@ This document contains the test case matrices, boundary conditions, and mathemat
 
 ## Case Study 1: Progressive Electricity Billing
 
-# Case Study 01: Progressive Electricity Billing - Test Cases & Verification Suite
 
 | Test Case ID | Test Category | Input Data | Expected Output | Actual Output | Result |
 |---|---|---|---|---|---|
@@ -21,7 +20,6 @@ This document contains the test case matrices, boundary conditions, and mathemat
 
 ## Case Study 2: Retail Billing with Multiple Discount Rules
 
-# Case Study 02: Retail Billing with Multiple Discount Rules - Test Cases & Verification Suite
 
 | Test Case ID | Test Category | Input Data | Expected Output | Actual Output | Result |
 |---|---|---|---|---|---|
@@ -33,7 +31,6 @@ This document contains the test case matrices, boundary conditions, and mathemat
 
 ## Case Study 3: Attendance Recovery Computation
 
-# Case Study 03: Attendance Recovery Computation - Test Cases & Verification Suite
 
 | Test Case ID | Test Category | Input Data | Expected Output | Actual Output | Result |
 |---|---|---|---|---|---|
@@ -45,7 +42,6 @@ This document contains the test case matrices, boundary conditions, and mathemat
 
 ## Case Study 4: ATM Transaction Sequence Simulation
 
-# Case Study 04: ATM Transaction Sequence Simulation - Test Cases & Verification Suite
 
 | Test Case ID | Test Category | Input Data | Expected Output | Actual Output | Result |
 |---|---|---|---|---|---|
@@ -57,7 +53,6 @@ This document contains the test case matrices, boundary conditions, and mathemat
 
 ## Case Study 5: Warehouse Inventory Reconciliation
 
-# Case Study 05: Warehouse Inventory Reconciliation - Test Cases & Verification Suite
 
 | Test Case ID | Test Category | Input Data | Expected Output | Actual Output | Result |
 |---|---|---|---|---|---|
@@ -69,7 +64,6 @@ This document contains the test case matrices, boundary conditions, and mathemat
 
 ## Case Study 6: Student Performance Trend Analysis
 
-# Case Study 06: Student Performance Trend Analysis - Test Cases & Verification Suite
 
 | Test Case ID | Test Category | Input Data | Expected Output | Actual Output | Result |
 |---|---|---|---|---|---|
@@ -81,7 +75,6 @@ This document contains the test case matrices, boundary conditions, and mathemat
 
 ## Case Study 7: Student Timetable Conflict Detection
 
-# Case Study 07: Student Timetable Conflict Detection - Test Cases & Verification Suite
 
 | Test Case ID | Test Category | Input Data | Expected Output | Actual Output | Result |
 |---|---|---|---|---|---|
@@ -93,7 +86,6 @@ This document contains the test case matrices, boundary conditions, and mathemat
 
 ## Case Study 8: Repeated Transaction Detection
 
-# Case Study 08: Repeated Transaction Detection - Test Cases & Verification Suite
 
 | Test Case ID | Test Category | Input Data | Expected Output | Actual Output | Result |
 |---|---|---|---|---|---|
@@ -105,7 +97,6 @@ This document contains the test case matrices, boundary conditions, and mathemat
 
 ## Case Study 9: Student Marks Matrix Analysis
 
-# Case Study 09: Student Marks Matrix Analysis - Test Cases & Verification Suite
 
 | Test Case ID | Test Category | Input Data | Expected Output | Actual Output | Result |
 |---|---|---|---|---|---|
@@ -117,7 +108,6 @@ This document contains the test case matrices, boundary conditions, and mathemat
 
 ## Case Study 10: Tuple-Based Product Catalogue Audit
 
-# Case Study 10: Tuple-Based Product Catalogue Audit - Test Cases & Verification Suite
 
 | Test Case ID | Test Category | Input Data | Expected Output | Actual Output | Result |
 |---|---|---|---|---|---|

@@ -5,7 +5,7 @@ A comprehensive, curriculum-aligned academic assignment repository featuring **1
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Status](https://img.shields.io/badge/Status-Completed-success.svg)]()
 [![Department](https://img.shields.io/badge/Department-CSE-orange.svg)]()
-[![Institution](https://img.shields.io/badge/College-Dr.%20RVR%20%26%20NRI%20IT-red.svg)]()
+[![Institution](https://img.shields.io/badge/College-Dr._RVR_&_NRI_IT-red.svg)]()
 
 ---
 
@@ -14,9 +14,9 @@ A comprehensive, curriculum-aligned academic assignment repository featuring **1
 2. [Syllabus Concepts Covered](#syllabus-concepts-covered)
 3. [Case Studies Summary](#case-studies-summary)
 4. [Project Structure](#project-structure)
-5. [Installation & Requirements](#installation--requirements)
+5. [Installation and Requirements](#installation-and-requirements)
 6. [How to Run the Programs](#how-to-run-the-programs)
-7. [Case Studies Detailed Walkthrough & Outputs](#case-studies-detailed-walkthrough--outputs)
+7. [Case Studies Detailed Walkthrough and Outputs](#case-studies-detailed-walkthrough-and-outputs)
    - [Case 1: Progressive Electricity Billing](#case-study-1-progressive-electricity-billing)
    - [Case 2: Retail Billing with Multiple Discount Rules](#case-study-2-retail-billing-with-multiple-discount-rules)
    - [Case 3: Attendance Recovery Computation](#case-study-3-attendance-recovery-computation)
@@ -27,9 +27,9 @@ A comprehensive, curriculum-aligned academic assignment repository featuring **1
    - [Case 8: Repeated Transaction Detection](#case-study-8-repeated-transaction-detection)
    - [Case 9: Student Marks Matrix Analysis](#case-study-9-student-marks-matrix-analysis)
    - [Case 10: Tuple-Based Product Catalogue Audit](#case-study-10-tuple-based-product-catalogue-audit)
-8. [Testing & Verification](#testing--verification)
+8. [Testing and Verification](#testing-and-verification)
 9. [Learning Outcomes](#learning-outcomes)
-10. [Author & Academic Details](#author--academic-details)
+10. [Author and Academic Details](#author-and-academic-details)
 
 ---
 
@@ -135,7 +135,7 @@ Python-Activity-Based-Learning/
 
 ---
 
-## Installation & Requirements
+## Installation and Requirements
 
 ### Prerequisites
 - Python 3.8 or higher installed on your system.
@@ -188,7 +188,7 @@ python programs/case_10_product_catalogue_audit.py
 
 ---
 
-## Case Studies Detailed Walkthrough & Outputs
+## Case Studies Detailed Walkthrough and Outputs
 
 ### Case Study 1: Progressive Electricity Billing
 - **Problem**: Computes household electricity consumption across four progressive tariff slabs (0-100 units: Rs. 2.50, 101-200: Rs. 3.75, 201-400: Rs. 5.20, >400: Rs. 6.80). Adds fixed service charge (Rs. 75.00), applies 5% peak surcharge (>300 units), and 2% green rebate (<=150 units). Tracks month-over-month consumption changes and flags surge anomalies (>=25% increase).
@@ -281,7 +281,7 @@ oom collision), instructor simultaneous scheduling (instructor collision), and s
 
 ---
 
-## Testing & Verification
+## Testing and Verification
 
 - **Terminal Execution Verification**: The primary sample run for every case study has been executed in the Python 3.13 terminal environment, with execution outputs and screenshots captured and documented in outputs/ and screenshots/.
 - **Extended Test Matrices**: Additional test cases, edge cases, and boundary conditions (including slab transitions, discount caps, attendance convergence limits, and timetable interval adjacencies) are documented in [docs/test_cases.md](docs/test_cases.md).
@@ -300,7 +300,7 @@ oom collision), instructor simultaneous scheduling (instructor collision), and s
 
 ---
 
-## Author & Academic Details
+## Author and Academic Details
 
 - **Student Name**: [ENTER YOUR FULL NAME]
 - **Roll Number**: [ENTER YOUR ROLL NUMBER]

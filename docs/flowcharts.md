@@ -6,338 +6,314 @@ This document provides visual flowcharts for all 10 case studies in the **Python
 
 ## Case Study 1: Progressive Electricity Billing
 
-# Case Study 01: Progressive Electricity Billing - Flowchart Specification
-
-## Mermaid Flowchart Diagram
-
 ```mermaid
-graph TD
-    A([Start]) --> B[/Input Monthly Units/]
-    B --> C{Units <= 100?}
-    C -- Yes --> D[Energy = Units * 2.50]
-    C -- No --> E{Units <= 200?}
-    E -- Yes --> F[Energy = 250 + Units-100 * 3.75]
-    E -- No --> G{Units <= 400?}
-    G -- Yes --> H[Energy = 250 + 375 + Units-200 * 5.20]
-    G -- No --> I[Energy = 250 + 375 + 1040 + Units-400 * 6.80]
-    D --> J[Gross = Energy + Fixed 75]
-    F --> J
-    H --> J
-    I --> K{Units > 300?}
-    K -- Yes --> L[Surcharge = 5% of Energy]
-    K -- No --> M[Surcharge = 0]
-    L --> J
-    M --> J
-    J --> N{Units <= 150?}
-    N -- Yes --> O[Rebate = 2% of Gross]
-    N -- No --> P[Rebate = 0]
-    O --> Q[Net = Gross - Rebate]
-    P --> Q
-    Q --> R{Month-over-Month Increase >= 25%?}
-    R -- Yes --> S[/Flag Anomaly Alert/]
-    R -- No --> T[/Display Normal Monthly Bill/]
-    S --> U([End])
-    T --> U
+flowchart TD
+    Start([Start]) --> Input[/"Input Monthly Units (kWh)"/]
+    Input --> Slab1{"Units <= 100?"}
+    Slab1 -- Yes --> Rate1["Energy = Units * 2.50"]
+    Slab1 -- No --> Slab2{"Units <= 200?"}
+    Slab2 -- Yes --> Rate2["Energy = (100 * 2.50) + (Units - 100) * 3.75"]
+    Slab2 -- No --> Slab3{"Units <= 400?"}
+    Slab3 -- Yes --> Rate3["Energy = (100 * 2.50) + (100 * 3.75) + (Units - 200) * 5.20"]
+    Slab3 -- No --> Rate4["Energy = 250 + 375 + 1040 + (Units - 400) * 6.80"]
+    
+    Rate1 --> Gross["Gross = Energy + Fixed Charge (Rs. 75.00)"]
+    Rate2 --> Gross
+    Rate3 --> Gross
+    Rate4 --> SurchCheck{"Units > 300?"}
+    
+    SurchCheck -- Yes --> AddSurch["Surcharge = 5% of Energy Charges"]
+    SurchCheck -- No --> NoSurch["Surcharge = 0.0"]
+    AddSurch --> Gross
+    NoSurch --> Gross
+    
+    Gross --> RebateCheck{"Units <= 150?"}
+    RebateCheck -- Yes --> AddRebate["Rebate = 2% of Gross Bill"]
+    RebateCheck -- No --> NoRebate["Rebate = 0.0"]
+    AddRebate --> Net["Net Payable = Gross - Rebate"]
+    NoRebate --> Net
+    
+    Net --> SurgeCheck{"Month-over-Month Increase >= 25%?"}
+    SurgeCheck -- Yes --> Alert[/"Flag: Abnormal Surge Anomaly (>= 25%)"/]
+    SurgeCheck -- No --> NormalBill[/"Status: Normal Consumption"/]
+    Alert --> Display[/"Display Itemized Bill & Cumulative Metrics"/]
+    NormalBill --> Display
+    Display --> End([End])
 ```
-
-*(See `flowchart.png` in this folder for the rendered high-resolution image representation).*
 
 ---
 
 ## Case Study 2: Retail Billing with Multiple Discount Rules
 
-# Case Study 02: Retail Billing with Multiple Discount Rules - Flowchart Specification
-
-## Mermaid Flowchart Diagram
-
 ```mermaid
-graph TD
-    A([Start]) --> B[/Input Product Items: Name, Cat, Price, Qty/]
-    B --> C[Compute Item Subtotal = Price * Qty]
-    C --> D{Subtotal > 2000?}
-    D -- Yes --> E[Item Disc = 5% of Subtotal]
-    D -- No --> F[Item Disc = 0]
-    E --> G[Determine Tax Rate based on Category: G=5%, C=12%, E=18%]
-    F --> G
-    G --> H[Compute Line Tax & Accumulate Cart Base]
-    H --> I{Cart Base > 10000?}
-    I -- Yes --> J[Cart Disc = 15%]
-    I -- No --> K{Cart Base > 5000?}
-    K -- Yes --> L[Cart Disc = 10%]
-    K -- No --> M[Cart Disc = 0]
-    J --> N[Prelim Disc = Item Disc + Cart Disc]
-    L --> N
-    M --> N
-    N --> O{Prelim Disc > 1500?}
-    O -- Yes --> P[Capped Discount = 1500.00]
-    O -- No --> Q[Final Disc = Prelim Disc]
-    P --> R[Grand Total = Cart Base - Final Disc + Total Tax]
-    Q --> R
-    R --> S[/Print Itemized Formatted Invoice/]
-    S --> T([End])
+flowchart TD
+    Start([Start]) --> Init["Initialize cart list: products (name, category, price, quantity)"]
+    Init --> InputItems[/"Input Product Details"/]
+    InputItems --> CalcSubtotal["Compute Subtotal = Sum(Price * Quantity)"]
+    
+    CalcSubtotal --> DiscCheck{"Subtotal > 3,000?"}
+    DiscCheck -- Yes --> Tier2{"Subtotal > 5,000?"}
+    Tier2 -- Yes --> Disc10["Discount Rate = 10%"]
+    Tier2 -- No --> Disc5["Discount Rate = 5%"]
+    DiscCheck -- No --> Disc0["Discount Rate = 0%"]
+    
+    Disc10 --> CalcDisc["Preliminary Discount = Subtotal * Discount Rate"]
+    Disc5 --> CalcDisc
+    Disc0 --> CalcDisc
+    
+    CalcDisc --> CapCheck{"Preliminary Discount > 1,000?"}
+    CapCheck -- Yes --> ApplyCap["Final Discount = 1,000.00 (Max Concession Cap)"]
+    CapCheck -- No --> ApplyNormal["Final Discount = Preliminary Discount"]
+    
+    ApplyCap --> TaxCalc["Compute Category Taxes: Grocery 5%, Clothing 12%, Electronics 18%"]
+    ApplyNormal --> TaxCalc
+    
+    TaxCalc --> FinalTotal["Final Payable = (Subtotal - Final Discount) + Total Tax"]
+    FinalTotal --> OutputInvoice[/"Print Formatted Itemized POS Tax Invoice"/]
+    OutputInvoice --> End([End])
 ```
-
-*(See `flowchart.png` in this folder for the rendered high-resolution image representation).*
 
 ---
 
 ## Case Study 3: Attendance Recovery Computation
 
-# Case Study 03: Attendance Recovery Computation - Flowchart Specification
-
-## Mermaid Flowchart Diagram
-
 ```mermaid
-graph TD
-    A([Start]) --> B[/Input: Conducted, Attended, Target %, Scheduled/]
-    B --> C{Attended <= Conducted?}
-    C -- No --> D[/Error: Invalid Attendance Data/]
-    D --> E([End])
-    C -- Yes --> F[Compute Current % = Attended/Conducted * 100]
-    F --> G{Current % < Target %?}
-    G -- Yes --> H[Compute x = ceil Target*Conducted - 100*Attended / 100-Target]
-    H --> I{x <= Remaining Classes?}
-    I -- Yes --> J[/Status: Feasible - Must attend next x classes/]
-    I -- No --> K[/Status: Critical - Deficit exceeds semester capacity/]
-    G -- No --> L[Compute Safe Absence m = floor Attended - Target*Conducted / Target]
-    L --> M[/Status: Eligible - Can safely miss m classes/]
-    J --> N([End])
-    K --> N
-    M --> N
+flowchart TD
+    Start([Start]) --> Input[/"Input: Course, Classes Conducted, Classes Attended, Target (75%), Remaining"/]
+    Input --> ValidCheck{"Attended <= Conducted?"}
+    ValidCheck -- No --> Error[/"Error: Attended classes cannot exceed conducted classes"/]
+    Error --> End([End])
+    
+    ValidCheck -- Yes --> CalcCurrent["Current Percentage = (Attended / Conducted) * 100"]
+    CalcCurrent --> ThresholdCheck{"Current Percentage >= 75.0%?"}
+    
+    ThresholdCheck -- Yes --> SafeCalc["Compute Safe Absences = floor((Attended - 0.75 * Conducted) / 0.75)"]
+    SafeCalc --> EligibleStatus[/"Status: ELIGIBLE - Can safely miss allowed classes"/]
+    EligibleStatus --> End
+    
+    ThresholdCheck -- No --> WhileInit["Initialize Needed Classes = 0"]
+    WhileInit --> WhileLoop{"((Attended + Needed) / (Conducted + Needed)) * 100 < 75.0%?"}
+    WhileLoop -- Yes --> IncClasses["Needed = Needed + 1"]
+    IncClasses --> WhileLoop
+    WhileLoop -- No --> FeasibilityCheck{"Needed <= Remaining Classes?"}
+    
+    FeasibilityCheck -- Yes --> FeasibleStatus[/"Status: RECOVERY FEASIBLE - Must attend consecutive classes"/]
+    FeasibilityCheck -- No --> CriticalStatus[/"Status: CONDONATION RISK - Deficit exceeds semester remaining classes"/]
+    FeasibleStatus --> End
+    CriticalStatus --> End
 ```
-
-*(See `flowchart.png` in this folder for the rendered high-resolution image representation).*
 
 ---
 
 ## Case Study 4: ATM Transaction Sequence Simulation
 
-# Case Study 04: ATM Transaction Sequence Simulation - Flowchart Specification
-
-## Mermaid Flowchart Diagram
-
 ```mermaid
-graph TD
-    A([Start]) --> B[/Initialize Balance & Limits: MinBal=1000, DailyLimit=25000/]
-    B --> C[/Get Next Transaction: ID, Type, Amount/]
-    C --> D{Amount <= 0?}
-    D -- Yes --> E[Reject: Invalid Amount]
-    D -- No --> F{Type == DEPOSIT?}
-    F -- Yes --> G[Balance = Balance + Amount -> Log Success]
-    F -- No --> H{Amount % 100 == 0?}
-    H -- No --> I[Reject: Invalid Denomination]
-    H -- Yes --> J{Amount <= 10000 Single Limit?}
-    J -- No --> K[Reject: Exceeds Single Limit]
-    J -- Yes --> L{DailyWithdrawn + Amount <= 25000?}
-    L -- No --> M[Reject: Exceeds Daily Limit]
-    L -- Yes --> N{Balance - Amount >= 1000 MinBal?}
-    N -- No --> O[Reject: Violates Min Balance]
-    N -- Yes --> P[Balance = Balance - Amount, DailyWithdrawn += Amount -> Log Success]
-    E --> Q{More Transactions?}
-    G --> Q
-    I --> Q
-    K --> Q
-    M --> Q
-    O --> Q
-    P --> Q
-    Q -- Yes --> C
-    Q -- No --> R[/Display Passbook Audit Trail & Final Balance/]
-    R --> S([End])
+flowchart TD
+    Start([Start]) --> Init["Set Account: Initial Balance = 15,000, Min Balance = 500, Daily Limit = 20,000, Tx Limit = 10,000"]
+    Init --> NextTx[/"Read Next Transaction (Type, Amount)"/]
+    NextTx --> ValidateAmount{"Amount > 0 and Amount % 100 == 0?"}
+    ValidateAmount -- No --> RejectInvalid["Reject: Invalid Denomination or Amount"]
+    
+    ValidateAmount -- Yes --> CheckType{"Type == DEPOSIT?"}
+    CheckType -- Yes --> ProcessDeposit["Balance = Balance + Amount -> Log SUCCESS"]
+    
+    CheckType -- No --> CheckTxLimit{"Amount <= 10,000?"}
+    CheckTxLimit -- No --> RejectTxLimit["Reject: Exceeds Per-Transaction Limit of Rs. 10,000"]
+    CheckTxLimit -- Yes --> CheckDailyLimit{"Daily Withdrawn + Amount <= 20,000?"}
+    CheckDailyLimit -- No --> RejectDaily["Reject: Exceeds Daily Withdrawal Limit of Rs. 20,000"]
+    CheckDailyLimit -- Yes --> CheckMinBal{"Balance - Amount >= 500?"}
+    CheckMinBal -- No --> RejectMinBal["Reject: Insufficient Funds (Violates Minimum Balance)"]
+    CheckMinBal -- Yes --> ProcessWithdraw["Balance = Balance - Amount, Daily Withdrawn += Amount -> Log SUCCESS"]
+    
+    RejectInvalid --> CheckMore{"More Transactions in Queue?"}
+    ProcessDeposit --> CheckMore
+    RejectTxLimit --> CheckMore
+    RejectDaily --> CheckMore
+    RejectMinBal --> CheckMore
+    ProcessWithdraw --> CheckMore
+    
+    CheckMore -- Yes --> NextTx
+    CheckMore -- No --> PrintAudit[/"Print Formatted Audit Ledger and Final Balance"/]
+    PrintAudit --> End([End])
 ```
-
-*(See `flowchart.png` in this folder for the rendered high-resolution image representation).*
 
 ---
 
 ## Case Study 5: Warehouse Inventory Reconciliation
 
-# Case Study 05: Warehouse Inventory Reconciliation - Flowchart Specification
-
-## Mermaid Flowchart Diagram
-
 ```mermaid
-graph TD
-    A([Start]) --> B[/Input Product Inventory Records/]
-    B --> C[Compute Expected = Opening + Incoming - Dispatched]
-    C --> D[Compute Discrepancy = Physical - Expected]
-    D --> E{Discrepancy < 0?}
-    E -- Yes --> F[Status = SHRINKAGE / LOSS]
-    E -- No --> G{Discrepancy > 0?}
-    G -- Yes --> H[Status = SURPLUS / UNLOGGED]
-    G -- No --> I[Status = BALANCED]
-    F --> J{Physical <= ReorderLevel?}
-    H --> J
-    I --> J
-    J -- Yes --> K[Replenishment = MaxCapacity - Physical]
-    J -- No --> L[Replenishment = 0 Adequate]
-    K --> M[Accumulate Totals]
-    L --> M
-    M --> N{More Products?}
-    N -- Yes --> B
-    N -- No --> O[/Output Reconciliation Audit Report/]
-    O --> P([End])
+flowchart TD
+    Start([Start]) --> InputStock[/"Input Inventory SKU records: (Code, Name, Opening, Inward, Outward, Physical, Reorder, MaxCap)"/]
+    InputStock --> LoopSKU["For each inventory SKU record"]
+    LoopSKU --> CalcExpected["Expected Book Stock = Opening + Inward - Outward"]
+    CalcExpected --> CalcVariance["Variance = Physical Count - Expected Book Stock"]
+    
+    CalcVariance --> DiscrepancyCheck{"abs(Variance) >= 5?"}
+    DiscrepancyCheck -- Yes --> ShrinkageCheck{"Variance < 0?"}
+    ShrinkageCheck -- Yes --> FlagLoss["Flag: DISCREPANCY - Stock Shrinkage / Unrecorded Outflow"]
+    ShrinkageCheck -- No --> FlagSurplus["Flag: DISCREPANCY - Physical Stock Surplus"]
+    DiscrepancyCheck -- No --> FlagMatched["Flag: MATCHED - Variance within normal tolerance"]
+    
+    FlagLoss --> ReorderCheck{"Physical Count <= Reorder Buffer?"}
+    FlagSurplus --> ReorderCheck
+    FlagMatched --> ReorderCheck
+    
+    ReorderCheck -- Yes --> FlagReorder["Alert: REORDER REQUIRED - Replenish to Max Capacity"]
+    ReorderCheck -- No --> StockHealthy["Alert: STOCK ADEQUATE"]
+    
+    FlagReorder --> MoreSKU{"More SKU Records?"}
+    StockHealthy --> MoreSKU
+    MoreSKU -- Yes --> LoopSKU
+    MoreSKU -- No --> OutputAudit[/"Print Stock Reconciliation Table and Discrepancy Report"/]
+    OutputAudit --> End([End])
 ```
-
-*(See `flowchart.png` in this folder for the rendered high-resolution image representation).*
 
 ---
 
 ## Case Study 6: Student Performance Trend Analysis
 
-# Case Study 06: Student Performance Trend Analysis - Flowchart Specification
-
-## Mermaid Flowchart Diagram
-
 ```mermaid
-graph TD
-    A([Start]) --> B[/Input Student Records: Name, Exam Score Matrices/]
-    B --> C[Compute Overall % for Exam 1, Exam 2, Exam 3]
-    C --> D[Compute Subject-Wise Averages across all Exams]
-    D --> E{Subject Score < 45% in multiple exams?}
-    E -- Yes --> F[Flag Subject as Critical Weakness]
-    E -- No --> G[Subject Performance Satisfactory]
-    F --> H[Compute Net Improvement = Last Exam % - First Exam %]
-    G --> H
-    H --> I{Scores Strictly Increasing & Net Diff >= 8%?}
-    I -- Yes --> J[Trend = Steadily Improving / Progressive Improver]
-    I -- No --> K{Scores Strictly Decreasing?}
-    K -- Yes --> L[Trend = Declining / Remediation Needed]
-    K -- No --> M[Trend = Consistent or Fluctuating]
-    J --> N[/Assign Performance Tier Classification/]
-    L --> N
-    M --> N
-    N --> O[/Output Cohort Summary & Advisory Alerts/]
-    O --> P([End])
+flowchart TD
+    Start([Start]) --> InputCohort[/"Input Student Cohort Exam Matrices: (Name, Scores across Mid-1, Mid-2, Pre-Final, Semester End)"/]
+    InputCohort --> LoopStudent["For each student in cohort"]
+    LoopStudent --> CalcStats["Compute Mean Score, Lowest Score, Highest Score, and Net Delta (Final - First)"]
+    
+    CalcStats --> ClassifyTrend{"Net Delta >= 5 and Scores Improving?"}
+    ClassifyTrend -- Yes --> TierImprover["Classification: Consistent Improver"]
+    ClassifyTrend -- No --> CheckDecline{"Net Delta <= -5 and Scores Dropping?"}
+    CheckDecline -- Yes --> TierDeclining["Classification: Declining Performance"]
+    CheckDecline -- No --> TierInconsistent["Classification: Inconsistent / Steady"]
+    
+    TierImprover --> WeakCheck{"Any Exam Score < 50?"}
+    TierDeclining --> WeakCheck
+    TierInconsistent --> WeakCheck
+    
+    WeakCheck -- Yes --> FlagRemedial["Flag: Remedial Academic Support Required"]
+    WeakCheck -- No --> FlagGood["Flag: Satisfactory Progression"]
+    
+    FlagRemedial --> MoreStudents{"More Students?"}
+    FlagGood --> MoreStudents
+    MoreStudents -- Yes --> LoopStudent
+    MoreStudents -- No --> OutputReport[/"Display Longitudinal Cohort Performance Summary"/]
+    OutputReport --> End([End])
 ```
-
-*(See `flowchart.png` in this folder for the rendered high-resolution image representation).*
 
 ---
 
 ## Case Study 7: Student Timetable Conflict Detection
 
-# Case Study 07: Student Timetable Conflict Detection - Flowchart Specification
-
-## Mermaid Flowchart Diagram
-
 ```mermaid
-graph TD
-    A([Start]) --> B[/Input Timetable Schedule Tuples/]
-    B --> C[Loop i from 0 to N-1]
-    C --> D[Loop j from i+1 to N]
-    D --> E{Same Day: Day_i == Day_j?}
-    E -- No --> D
-    E -- Yes --> F{Overlap: max Start_i, Start_j < min End_i, End_j?}
-    F -- No --> D
-    F -- Yes --> G{Same Section: Sec_i == Sec_j?}
-    G -- Yes --> H[Log Section Student Clash]
-    G -- No --> I{Same Room: Room_i == Room_j?}
-    I -- Yes --> J[Log Room Double-Booking Clash]
-    I -- No --> K{Same Faculty: Inst_i == Inst_j?}
-    K -- Yes --> L[Log Faculty Schedule Clash]
-    K -- No --> D
-    H --> D
-    J --> D
-    L --> D
-    D --> M{Clashes Found > 0?}
-    M -- Yes --> N[/Output Conflict Audit Report with Details/]
-    M -- No --> O[/Output Schedule Approved - Zero Conflicts/]
-    N --> P([End])
-    O --> P
+flowchart TD
+    Start([Start]) --> InputSchedule[/"Input Course Schedules: (Code, Name, Day, Start Period, End Period, Room, Instructor, Section)"/]
+    InputSchedule --> PairwiseLoop["Iterate all pairwise combinations (Session i, Session j) where i < j"]
+    PairwiseLoop --> CheckDay{"Day i == Day j?"}
+    CheckDay -- No --> NextPair["Continue to next pair"]
+    
+    CheckDay -- Yes --> CheckOverlap{"Start_i < End_j and Start_j < End_i?"}
+    CheckOverlap -- No --> NextPair
+    
+    CheckOverlap -- Yes --> CheckRoom{"Room i == Room j?"}
+    CheckRoom -- Yes --> LogRoomClash["Log Conflict: Room Double-Booking"]
+    CheckRoom -- No --> CheckInst{"Instructor i == Instructor j?"}
+    CheckInst -- Yes --> LogInstClash["Log Conflict: Instructor Simultaneous Teaching"]
+    CheckInst -- No --> CheckSec{"Section i == Section j?"}
+    CheckSec -- Yes --> LogSecClash["Log Conflict: Student Section Schedule Clash"]
+    CheckSec -- No --> NextPair
+    
+    LogRoomClash --> NextPair
+    LogInstClash --> NextPair
+    LogSecClash --> NextPair
+    
+    NextPair --> MorePairs{"More schedule pairs to compare?"}
+    MorePairs -- Yes --> PairwiseLoop
+    MorePairs -- No --> ConflictReport[/"Print Timetable Conflict Audit Report"/]
+    ConflictReport --> End([End])
 ```
-
-*(See `flowchart.png` in this folder for the rendered high-resolution image representation).*
 
 ---
 
 ## Case Study 8: Repeated Transaction Detection
 
-# Case Study 08: Repeated Transaction Detection - Flowchart Specification
-
-## Mermaid Flowchart Diagram
-
 ```mermaid
-graph TD
-    A([Start]) --> B[/Input Transaction Stream Tuples: ID, Acc, Amt, Time, Loc/]
-    B --> C[Loop through each transaction Txn_i]
-    C --> D{Amt >= 50,000 High Value?}
-    D -- Yes --> E[Flag: High-Value Anomaly, Severity = HIGH]
-    D -- No --> F[Check Duplicate Replay with other Txn_j]
-    E --> F
-    F --> G{Same Acc & Same Amt & TimeDiff <= 5 min?}
-    G -- Yes --> H[Flag: Potential Duplicate Replay, Severity = HIGH]
-    G -- No --> I[Count Txns on Same Account within 10 min window]
-    H --> I
-    I --> J{Count > 3 Txns in 10 min?}
-    J -- Yes --> K[Flag: Velocity Burst Anomaly, Severity = CRITICAL]
-    J -- No --> L{Any Flags Set?}
-    K --> L
-    L -- Yes --> M[Append to Suspicious Audit Records]
-    L -- No --> N[Mark Transaction as Normal]
-    M --> O{More Transactions?}
-    N --> O
-    O -- Yes --> C
-    O -- No --> P[/Output Suspicious Transaction Audit Statement/]
-    P --> Q([End])
+flowchart TD
+    Start([Start]) --> InputTxns[/"Input Financial Transaction Records: (ID, Account Number, Amount, Timestamp Minute, Channel)"/]
+    InputTxns --> HighValCheck["For each transaction i: Check if Amount >= 50,000"]
+    HighValCheck --> FlagHighVal["Flag: High-Value Anomaly (> Rs. 50,000)"]
+    
+    FlagHighVal --> PairwiseScan["Pairwise Scan (Txn i, Txn j) where i < j"]
+    PairwiseScan --> DuplicateCheck{"Account i == Account j and Amount i == Amount j and abs(Time_i - Time_j) <= 5?"}
+    DuplicateCheck -- Yes --> FlagDup["Flag: Potential Duplicate Debit / Replay Fraud"]
+    DuplicateCheck -- No --> VelocityCheck{"Account i == Account j and abs(Time_i - Time_j) <= 15?"}
+    
+    VelocityCheck -- Yes --> IncrementBurst["Increment Short-Interval Velocity Counter"]
+    VelocityCheck -- No --> NextTxPair["Next Pair"]
+    IncrementBurst --> NextTxPair
+    FlagDup --> NextTxPair
+    
+    NextTxPair --> BurstThreshold{"Velocity Count > 3 within 15 minutes?"}
+    BurstThreshold -- Yes --> FlagBurst["Flag: Transaction Burst Velocity Anomaly"]
+    BurstThreshold -- No --> MoreTxns{"More Transactions to Evaluate?"}
+    FlagBurst --> MoreTxns
+    
+    MoreTxns -- Yes --> PairwiseScan
+    MoreTxns -- No --> OutputFraudReport[/"Generate Suspicious Transaction Audit Statement"/]
+    OutputFraudReport --> End([End])
 ```
-
-*(See `flowchart.png` in this folder for the rendered high-resolution image representation).*
 
 ---
 
 ## Case Study 9: Student Marks Matrix Analysis
 
-# Case Study 09: Student Marks Matrix Analysis - Flowchart Specification
-
-## Mermaid Flowchart Diagram
-
 ```mermaid
-graph TD
-    A([Start]) --> B[/Input 2D Marks Matrix: Students x Subjects/]
-    B --> C[Row-Wise Loop: Compute Student Total & Percentage]
-    C --> D[Assign Letter Grade & Rank Students by Total]
-    D --> E[Column-Wise Loop: Extract Column Scores for Subject j]
-    E --> F[Compute Subject Average, Max, Min, and Pass %]
-    F --> G[Identify Subject Topper Student Names]
-    G --> H{Subject Average < 50%?}
-    H -- Yes --> I[Flag Subject for Curriculum Review Alert]
-    H -- No --> J[Subject Performance Healthy]
-    I --> K{More Subjects?}
-    J --> K
-    K -- Yes --> E
-    K -- No --> L[/Output Student Rank Matrix & Subject Statistics/]
-    L --> M([End])
+flowchart TD
+    Start([Start]) --> InputMatrix[/"Input Student-Subject Marks Matrix (5 Students x 4 Subjects)"/]
+    InputMatrix --> RowAnalysis["Row-Wise Iteration: Compute Student Total, Percentage, and Letter Grade"]
+    RowAnalysis --> GradeBranch{"Percentage >= 75%?"}
+    GradeBranch -- Yes --> GradeA["Grade = A+ (Distinction)"]
+    GradeBranch -- No --> GradeBCheck{"Percentage >= 60%?"}
+    GradeBCheck -- Yes --> GradeB["Grade = A (First Class)"]
+    GradeBCheck -- No --> GradeCCheck{"Percentage >= 50%?"}
+    GradeCCheck -- Yes --> GradeC["Grade = B (Second Class)"]
+    GradeCCheck -- No --> GradeFail["Grade = F (Needs Improvement)"]
+    
+    GradeA --> ColAnalysis["Column-Wise Iteration: Compute Subject Mean, Highest Mark, and Lowest Mark"]
+    GradeB --> ColAnalysis
+    GradeC --> ColAnalysis
+    GradeFail --> ColAnalysis
+    
+    ColAnalysis --> WeakSubjCheck{"Subject Average < 60%?"}
+    WeakSubjCheck -- Yes --> FlagWeakSubject["Flag Subject: Curriculum Review Alert (Low Class Average)"]
+    WeakSubjCheck -- No --> SubjectHealthy["Subject Performance Healthy"]
+    
+    FlagWeakSubject --> GlobalRank["Sort Students by Aggregate Total to Identify Class Topper"]
+    SubjectHealthy --> GlobalRank
+    GlobalRank --> PrintMatrix[/"Print Full Marks Matrix, Subject Analytics & Rank Table"/]
+    PrintMatrix --> End([End])
 ```
-
-*(See `flowchart.png` in this folder for the rendered high-resolution image representation).*
 
 ---
 
 ## Case Study 10: Tuple-Based Product Catalogue Audit
 
-# Case Study 10: Tuple-Based Product Catalogue Audit - Flowchart Specification
-
-## Mermaid Flowchart Diagram
-
 ```mermaid
-graph TD
-    A([Start]) --> B[/Input Product Catalogue Tuples/]
-    B --> C[Unpack Tuple: PID, Name, Cat, Price, Stock, Reorder]
-    C --> D{Validate: PID format, Price > 0, Stock >= 0, Cat in list?}
-    D -- Invalid --> E[Log Tuple in Quarantine Rejection List with Reasons]
-    D -- Valid --> F[Compute Item Valuation = Price * Stock]
-    F --> G[Accumulate Total Valuation & Category Breakdown]
-    G --> H{Stock <= Reorder Level?}
-    H -- Yes --> I[Flag Replenishment Alert: Deficit = Reorder - Stock]
-    H -- No --> J[Stock Level Adequate]
-    I --> K{More Tuples?}
-    J --> K
-    E --> K
-    K -- Yes --> C
-    K -- No --> L[/Output Verified Catalogue, Valuations & Alerts/]
-    L --> M([End])
+flowchart TD
+    Start([Start]) --> InputCatalogue[/"Input Catalogue Tuples: (PID, Name, Category, Price, Stock, Reorder Level)"/]
+    InputCatalogue --> LoopTuples["Iterate through each immutable catalogue tuple"]
+    LoopTuples --> ValidateSchema{"PID valid and Price > 0 and Stock >= 0 and Reorder >= 0?"}
+    
+    ValidateSchema -- No --> Quarantine["Quarantine Tuple in Anomaly Log with Validation Error"]
+    ValidateSchema -- Yes --> CalcValuation["Item Valuation = Price * Stock Qty"]
+    CalcValuation --> AccumulateTotals["Add to Total Inventory Valuation and Category Breakdown"]
+    
+    AccumulateTotals --> StockoutCheck{"Stock Qty <= Reorder Level?"}
+    StockoutCheck -- Yes --> ReplenishAlert["Flag: REPLENISHMENT REQUIRED -> Compute Requisition Cost"]
+    StockoutCheck -- No --> StockSufficient["Status: Stock Level Adequate"]
+    
+    Quarantine --> MoreTuples{"More Catalogue Tuples?"}
+    ReplenishAlert --> MoreTuples
+    StockSufficient --> MoreTuples
+    
+    MoreTuples -- Yes --> LoopTuples
+    MoreTuples -- No --> OutputCatalogueReport[/"Generate Catalogue Audit Summary, Valuations & Purchase Orders"/]
+    OutputCatalogueReport --> End([End])
 ```
-
-*(See `flowchart.png` in this folder for the rendered high-resolution image representation).*
-
----

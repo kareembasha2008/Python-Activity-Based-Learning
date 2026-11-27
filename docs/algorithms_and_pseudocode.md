@@ -7,19 +7,15 @@ This document provides formal step-by-step algorithms and pseudocode for all 10 
 ## Case Study 1: Progressive Electricity Billing
 
 ### Problem Description
-# Case Study 01: Progressive Electricity Billing
 **Reference:** Case Study 2 from College Circular (100 Case Studies)
 
-## Problem Statement
 
 Electricity utility boards implement tiered progressive tariff structures to encourage energy conservation and ensure equitable pricing across socio-economic segments. Low consumption households pay lower unit tariffs, while heavy consumption tiers attract higher progressive rates. Furthermore, utility billing engines must compute monthly fixed infrastructure charges, apply regulatory surcharges during peak consumption spikes, and provide promotional rebates for low consumption or prompt green billing.
 
 In addition to individual monthly bill calculation, consumers and regulatory authorities require historical multi-month consumption trend analysis to identify abnormal energy surges (e.g., equipment faults, unauthorized load extensions, or seasonal spikes exceeding 25%), calculate average expenditures, and support household budgeting.
 
 ### Algorithm
-# Case Study 01: Progressive Electricity Billing - Algorithm
 
-## Step-by-Step Algorithm
 
 1. Start the program and initialize tariff constants and month arrays.
 2. Input monthly consumption units for each billing cycle.
@@ -33,7 +29,6 @@ In addition to individual monthly bill calculation, consumers and regulatory aut
 10. Display itemized monthly bills, cumulative bill, average monthly units, and conclude.
 
 ### Pseudocode
-# Case Study 01: Progressive Electricity Billing - Structured Pseudocode
 
 ```text
 BEGIN Progressive_Electricity_Billing
@@ -84,19 +79,15 @@ END
 ## Case Study 2: Retail Billing with Multiple Discount Rules
 
 ### Problem Description
-# Case Study 02: Retail Billing with Multiple Discount Rules
 **Reference:** Case Study 7 from College Circular (100 Case Studies)
 
-## Problem Statement
 
 Commercial retail point-of-sale (POS) systems handle diverse product lines, differentiated taxation slabs, quantity scaling, and tiered promotional discounting. Retailers must compute category-specific Goods and Services Tax (GST) while applying threshold item-level discounts, progressive cart-level reductions, and enforcing strict regulatory concession caps to safeguard operating margins.
 
 A computerized billing program must accurately itemize each product, compute statutory taxes (e.g. 5% for groceries, 12% for apparel, 18% for consumer electronics), evaluate high-value item threshold discounts, apply store-wide cart savings, and enforce maximum concession caps (Rs. 1500) to output an audited fiscal invoice.
 
 ### Algorithm
-# Case Study 02: Retail Billing with Multiple Discount Rules - Algorithm
 
-## Step-by-Step Algorithm
 
 1. Start and input product tuples containing (Name, Category, Price, Quantity).
 2. For each product, compute item subtotal = Price * Quantity.
@@ -110,7 +101,6 @@ A computerized billing program must accurately itemize each product, compute sta
 10. Compute grand total = cart base - final discount + total taxes, print itemized invoice, and end.
 
 ### Pseudocode
-# Case Study 02: Retail Billing with Multiple Discount Rules - Structured Pseudocode
 
 ```text
 BEGIN Retail_Billing_System
@@ -160,19 +150,15 @@ END
 ## Case Study 3: Attendance Recovery Computation
 
 ### Problem Description
-# Case Study 03: Attendance Recovery Computation
 **Reference:** Case Study 12 from College Circular (100 Case Studies)
 
-## Problem Statement
 
 Colleges and universities enforce strict minimum attendance thresholds (typically 75% or 80%) as a mandatory prerequisite for examination eligibility. When students encounter medical emergencies, sports leaves, or unexcused absences, their attendance percentage drops below the regulatory threshold. 
 
 Students and academic advisors need an algorithmic decision-support tool that calculates the current attendance status and computes the exact minimum number of consecutive future classes that must be attended to restore eligibility. Furthermore, the tool must evaluate whether recovery is mathematically possible given the finite number of classes remaining in the academic semester, or calculate the safe absence allowance if current attendance exceeds the threshold.
 
 ### Algorithm
-# Case Study 03: Attendance Recovery Computation - Algorithm
 
-## Step-by-Step Algorithm
 
 1. Start and input Subject, Total Conducted Classes, Attended Classes, Target %, and Total Semester Classes.
 2. Validate that attended <= conducted and conducted > 0.
@@ -187,7 +173,6 @@ Students and academic advisors need an algorithmic decision-support tool that ca
 11. Display comprehensive academic advisory report and terminate.
 
 ### Pseudocode
-# Case Study 03: Attendance Recovery Computation - Structured Pseudocode
 
 ```text
 BEGIN Attendance_Recovery_Engine
@@ -230,19 +215,15 @@ END
 ## Case Study 4: ATM Transaction Sequence Simulation
 
 ### Problem Description
-# Case Study 04: ATM Transaction Sequence Simulation
 **Reference:** Case Study 13 from College Circular (100 Case Studies)
 
-## Problem Statement
 
 Automated Teller Machines (ATMs) operate as critical transactional endpoints in retail banking, requiring strict adherence to security protocols, currency denomination rules, and regulatory limits. An ATM terminal must process an arbitrary sequence of credit (deposit) and debit (withdrawal) operations while protecting against overdraft violations, preserving required minimum balances, and enforcing per-transaction and daily cumulative caps.
 
 A software simulation must process transactions sequentially, maintain a live ledger of available funds, validate cash dispensing denominations (multiples of Rs. 100), reject unauthorized operations with clear audit reasons, and output an immutable passbook statement.
 
 ### Algorithm
-# Case Study 04: ATM Transaction Sequence Simulation - Algorithm
 
-## Step-by-Step Algorithm
 
 1. Start and initialize current balance with opening balance, and set daily withdrawal total to 0.
 2. Input a stream of transaction tuples: (TxnID, Type, Amount).
@@ -258,7 +239,6 @@ A software simulation must process transactions sequentially, maintain a live le
 12. Format and display complete chronological audit passbook, and end.
 
 ### Pseudocode
-# Case Study 04: ATM Transaction Sequence Simulation - Structured Pseudocode
 
 ```text
 BEGIN ATM_Transaction_Simulator
@@ -300,19 +280,15 @@ END
 ## Case Study 5: Warehouse Inventory Reconciliation
 
 ### Problem Description
-# Case Study 05: Warehouse Inventory Reconciliation
 **Reference:** Case Study 14 from College Circular (100 Case Studies)
 
-## Problem Statement
 
 Supply chain warehouses maintain high-volume inventory records tracking opening balances, consignments received, customer dispatches, and physical floor counts. Inventory shrinkage (resulting from pilferage, misplacement, or administrative damage) and unlogged surplus introduce serious financial variances if left unmonitored.
 
 A robust inventory reconciliation program must compare book inventory (Opening + Inward - Outward) against actual physical cycle counts across product lines, compute shrinkage or surplus variances, and trigger replenishment purchase orders when stock levels fall below critical reorder safety buffers.
 
 ### Algorithm
-# Case Study 05: Warehouse Inventory Reconciliation - Algorithm
 
-## Step-by-Step Algorithm
 
 1. Start and input product tuples: (SKU, Name, Opening, Incoming, Dispatched, Physical, ReorderLevel, MaxCapacity).
 2. For each product record:
@@ -327,7 +303,6 @@ A robust inventory reconciliation program must compare book inventory (Opening +
 11. Format and output reconciliation statement, cumulative shrinkage, and total replenishment requirements.
 
 ### Pseudocode
-# Case Study 05: Warehouse Inventory Reconciliation - Structured Pseudocode
 
 ```text
 BEGIN Warehouse_Inventory_Reconciliation
@@ -369,19 +344,15 @@ END
 ## Case Study 6: Student Performance Trend Analysis
 
 ### Problem Description
-# Case Study 06: Student Performance Trend Analysis
 **Reference:** Case Study 17 from College Circular (100 Case Studies)
 
-## Problem Statement
 
 Evaluating student academic achievement solely on single end-semester examinations fails to capture learning trajectories, developmental progress, and subject-specific learning barriers. Modern outcome-based education (OBE) requires tracking student assessment scores across multiple sequential examinations (Internal Tests, Mid-Semesters, and Final Assessments).
 
 An educational analytics program must process sequential score vectors, compute subject-wise averages, determine performance trajectories (Steadily Improving, Declining, or Fluctuating), identify chronic weak subjects (< 45%), and categorize students into actionable institutional support tiers (Outstanding, Progressive Improver, or Academic Remediation).
 
 ### Algorithm
-# Case Study 06: Student Performance Trend Analysis - Algorithm
 
-## Step-by-Step Algorithm
 
 1. Start and input student records: (Roll, Name, Subjects, [Exam1_Scores, Exam2_Scores, ...]).
 2. For each student:
@@ -394,7 +365,6 @@ An educational analytics program must process sequential score vectors, compute 
 9. Output student performance matrix, trend classifications, and remediation alerts.
 
 ### Pseudocode
-# Case Study 06: Student Performance Trend Analysis - Structured Pseudocode
 
 ```text
 BEGIN Student_Performance_Trend_Analysis
@@ -444,19 +414,15 @@ END
 ## Case Study 7: Student Timetable Conflict Detection
 
 ### Problem Description
-# Case Study 07: Student Timetable Conflict Detection
 **Reference:** Case Study 23 from College Circular (100 Case Studies)
 
-## Problem Statement
 
 Academic scheduling across engineering institutions is a complex multi-dimensional constraint satisfaction challenge. Department timetables allocate hundreds of courses across finite physical laboratories, lecture halls, and faculty instructors while serving multiple student sections.
 
 A scheduling clash occurs when: (1) a student section is simultaneously scheduled for two separate courses, (2) two courses are assigned to the exact same room during overlapping period intervals, or (3) an instructor is assigned to teach multiple classes concurrently. An automated timetable audit tool must process course schedule records represented by strings and tuples, detect all overlapping conflicts, and certify timetable integrity.
 
 ### Algorithm
-# Case Study 07: Student Timetable Conflict Detection - Algorithm
 
-## Step-by-Step Algorithm
 
 1. Start and input proposed schedule tuples: (CourseCode, Name, Day, Start, End, Room, Instructor, Section).
 2. Initialize an empty list of detected clashes.
@@ -470,7 +436,6 @@ A scheduling clash occurs when: (1) a student section is simultaneously schedule
 10. If clash list is empty, certify schedule as APPROVED; otherwise, output all conflict alerts.
 
 ### Pseudocode
-# Case Study 07: Student Timetable Conflict Detection - Structured Pseudocode
 
 ```text
 BEGIN Timetable_Conflict_Detector
@@ -511,19 +476,15 @@ END
 ## Case Study 8: Repeated Transaction Detection
 
 ### Problem Description
-# Case Study 08: Repeated Transaction Detection
 **Reference:** Case Study 28 from College Circular (100 Case Studies)
 
-## Problem Statement
 
 Financial transaction processing systems face continuous exposure to payment replay errors, duplicate billing debits, and fraud attacks. A common indication of point-of-sale terminal malfunction or malicious replay attack is when the exact same account is debited for the identical monetary amount within a short time window (e.g. within 5 minutes).
 
 Additionally, financial compliance rules mandate immediate surveillance of transactions exceeding high-value thresholds (e.g. >= Rs. 50,000) or high velocity bursts (e.g. more than 3 transactions on the same account within a 10-minute window). A fraud detection engine must audit transaction feeds and flag suspicious events with appropriate risk severity levels.
 
 ### Algorithm
-# Case Study 08: Repeated Transaction Detection - Algorithm
 
-## Step-by-Step Algorithm
 
 1. Start and input transaction stream tuples: (TxnID, Account, Amount, TimeMinutes, Location).
 2. Initialize an empty flagged list.
@@ -539,7 +500,6 @@ Additionally, financial compliance rules mandate immediate surveillance of trans
 12. Display ledger table, flagged risk anomalies, and end.
 
 ### Pseudocode
-# Case Study 08: Repeated Transaction Detection - Structured Pseudocode
 
 ```text
 BEGIN Repeated_Transaction_Detector
@@ -590,10 +550,8 @@ END
 ## Case Study 9: Student Marks Matrix Analysis
 
 ### Problem Description
-# Case Study 09: Student Marks Matrix Analysis
 **Reference:** Case Study 42 from College Circular (100 Case Studies)
 
-## Problem Statement
 
 Institutional evaluation systems manage multi-student, multi-subject academic records naturally modeled as two-dimensional tabular data matrices. A comprehensive marks matrix analysis must evaluate performance along two distinct analytical axes:
 
@@ -601,9 +559,7 @@ Institutional evaluation systems manage multi-student, multi-subject academic re
 2. Column-Wise (Curricular Subject Performance): Compute subject-wise average marks, identify highest and lowest scores, determine subject pass percentages (>= 40%), identify subject toppers, and flag subjects exhibiting poor cohort performance (< 50% class average) for faculty syllabus review.
 
 ### Algorithm
-# Case Study 09: Student Marks Matrix Analysis - Algorithm
 
-## Step-by-Step Algorithm
 
 1. Start and input student names list, subjects list, and 2D marks matrix.
 2. Row-Wise Analysis:
@@ -618,7 +574,6 @@ Institutional evaluation systems manage multi-student, multi-subject academic re
 11. Display row-wise student rankings, column-wise subject benchmarks, and end.
 
 ### Pseudocode
-# Case Study 09: Student Marks Matrix Analysis - Structured Pseudocode
 
 ```text
 BEGIN Student_Marks_Matrix_Analysis
@@ -660,10 +615,8 @@ END
 ## Case Study 10: Tuple-Based Product Catalogue Audit
 
 ### Problem Description
-# Case Study 10: Tuple-Based Product Catalogue Audit
 **Reference:** Case Study 49 from College Circular (100 Case Studies)
 
-## Problem Statement
 
 E-commerce platforms and inventory management databases rely on immutable catalogue records to ensure data integrity during parallel read operations. In Python, master inventory records can be robustly represented as immutable tuples: `(ProductID, Name, Category, UnitPrice, StockQty, ReorderLevel)`.
 
@@ -674,9 +627,7 @@ Prior to financial inventory valuation and stock replenishment workflows, an aut
 4. Detect items requiring urgent stock replenishment where `StockQty <= ReorderLevel` and compute immediate stock deficits.
 
 ### Algorithm
-# Case Study 10: Tuple-Based Product Catalogue Audit - Algorithm
 
-## Step-by-Step Algorithm
 
 1. Start and input master catalogue tuples: (PID, Name, Category, Price, Stock, Reorder).
 2. Initialize valid_records = [], invalid_records = [], reorder_records = [], total_valuation = 0.0.
@@ -694,7 +645,6 @@ Prior to financial inventory valuation and stock replenishment workflows, an aut
 14. Output verified catalogue audit, inventory valuation breakdown, replenishment alerts, and quarantine report.
 
 ### Pseudocode
-# Case Study 10: Tuple-Based Product Catalogue Audit - Structured Pseudocode
 
 ```text
 BEGIN Tuple_Product_Catalogue_Audit
