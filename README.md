@@ -30,7 +30,7 @@ This repository contains my Python Activity-Based Learning projects, consisting 
 
 ## Submitted By
 
-**[ENTER YOUR FULL NAME]**  
-Section: [ENTER YOUR SECTION]  
-NIAT ID: [ENTER YOUR NIAT ID]  
-NRI Roll Number: [ENTER YOUR ROLL NUMBER]
+** Shaik. Kareem Basha **  
+Section: 4  
+NIAT ID: N26V01A0306 
+NRI Roll Number: 26000731
