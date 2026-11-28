@@ -33,5 +33,4 @@ This repository contains my Python Activity-Based Learning projects, consisting 
 ** Shaik. Kareem Basha **  
 Section: 4  
 NIAT ID: N26V01A0306 
-
 NRI Roll Number: 26000731
