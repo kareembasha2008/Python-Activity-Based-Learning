@@ -1,5 +1,13 @@
 # Python Activity-Based Learning – 10 Problem Statements
 
+## 📄 Assignment Report Document
+
+Click either link below to view or directly download the complete assignment report:
+- 📖 **[View Assignment Report (PDF)](Python%20Activity-Based%20Learning.pdf)**
+- 📥 **[Direct Download (Raw PDF)](https://raw.githubusercontent.com/kareembasha2008/Python-Activity-Based-Learning/main/Python%20Activity-Based%20Learning.pdf)**
+
+---
+
 ## Student Details
 
 - Name: Shaik. Kareem Basha
@@ -30,8 +38,10 @@ This repository contains my Python Activity-Based Learning projects, consisting 
 
 ## Submitted By
 
-** Shaik. Kareem Basha **  
+**Shaik. Kareem Basha**  
 Section: 4  
-NIAT ID: N26V01A0306 
-
+NIAT ID: N26V01A0306  
 NRI Roll Number: 26000731
+
+---
+*Assignment Report Document: [Python Activity-Based Learning.pdf](Python%20Activity-Based%20Learning.pdf) | [Direct Raw Link](https://raw.githubusercontent.com/kareembasha2008/Python-Activity-Based-Learning/main/Python%20Activity-Based%20Learning.pdf)*
