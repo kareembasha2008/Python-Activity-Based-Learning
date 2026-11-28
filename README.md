@@ -13,16 +13,16 @@ This repository contains my Python Activity-Based Learning projects, consisting 
 
 ## Problem Statements
 
-1. Progressive Electricity Billing
-2. Retail Billing with Multiple Discount Rules
-3. Attendance Recovery Computation
-4. ATM Transaction Sequence Simulation
-5. Warehouse Inventory Reconciliation
-6. Student Performance Trend Analysis
-7. Student Timetable Conflict Detection
-8. Repeated Transaction Detection
-9. Student Marks Matrix Analysis
-10. Tuple-Based Product Catalogue Audit
+1. Attendance Recovery Computation
+2. Advanced Numeric Pattern Generator (Hollow Diamond)
+3. Password Policy Validation Engine
+4. String-Based Examination Answer Evaluation
+5. Student Feedback Sentiment Scoring
+6. Text Compression Using Character Runs
+7. Repeated Word and Phrase Detection
+8. Student Marks Matrix Analysis
+9. Tuple-Based Product Catalogue Audit
+10. Food Waste Monitoring System
 
 ## Programming Language
 
